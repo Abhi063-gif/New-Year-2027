@@ -49,7 +49,7 @@ VITE_SHEETS_ENDPOINT=https://script.google.com/macros/s/XXXXXXXX/exec
 VITE_SITE_URL=https://newyear.example.com.au
 ```
 
-`VITE_SITE_URL` is the public address of the campaign site. Shared links and the WhatsApp preview picture use it.
+`VITE_SITE_URL` is the public address of the campaign site. Shared links and the WhatsApp preview picture use it. On Netlify you can leave it out: the site uses its Netlify address by itself.
 
 ## 5. Test the real thing
 
