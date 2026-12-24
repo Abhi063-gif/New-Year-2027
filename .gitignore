@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+.env
+# Stock photos the site no longer uses: kept on this computer only
+assets-source/*.jpg

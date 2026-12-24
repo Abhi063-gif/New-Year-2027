@@ -1,0 +1,82 @@
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+
+:root {
+  --burgundy: #b30e4c;
+  --burgundy-bright: #cf1a5e;
+  --black: #080808;
+  --white: #ffffff;
+  --gold: #d6b66e;
+  --gold-light: #f3e2b4;
+  --wine: #210d18;
+  --ink-soft: #5b4a53;
+  --display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --letter: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --body: 'Manrope Variable', Manrope, 'Segoe UI', sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { --vh: 100svh; background: #0b0716; -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0; overflow-x: clip;
+  color: var(--white);
+  font: 500 1rem/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; font-variant-numeric: lining-nums; }
+img, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+::selection { background: var(--burgundy); color: var(--white); }
+
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 50; padding: 0.75rem 1.25rem; background: var(--white); color: var(--black); }
+.skip:focus { top: 1rem; }
+
+.button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: 0.9rem 2rem; overflow: hidden;
+  border: 1px solid transparent; border-radius: 2px; background: none; cursor: pointer;
+  font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center; text-decoration: none;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.button > span { position: relative; z-index: 1; }
+.button:active > span { transform: translateY(1px); }
+.button--gold { background: var(--gold); color: #1c1207; }
+.button--burgundy { background: var(--burgundy); color: var(--white); }
+.button--line { border-color: rgb(214 182 110 / 0.55); color: var(--white); }
+/* One slow pass of light, like a sparkler reflected in polished brass. */
+.button--gold::before, .button--burgundy::before {
+  content: ''; position: absolute; inset: -20% auto -20% 0; width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+}
+.button--burgundy::before { background: linear-gradient(100deg, transparent, rgb(243 226 180 / 0.35), transparent); }
+@media (hover: hover) {
+  .button--gold:hover { background: #e2c684; }
+  .button--burgundy:hover { background: var(--burgundy-bright); }
+  .button--line:hover { border-color: var(--gold); background: rgb(214 182 110 / 0.1); }
+  .button:hover::before { transform: translateX(330%) skewX(-18deg); transition: transform 0.9s var(--ease); }
+}
+.button[aria-disabled='true'] { cursor: progress; background: #7c0c37; }
+.text-button { padding: 0.5rem 0; border: 0; background: none; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.text-button:hover { color: var(--gold-light); }
+
+.word { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quiet { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.05rem; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 2px; background: rgb(12 6 18 / 0.55); color: #fff; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.quiet:hover { border-color: var(--gold); background: rgb(12 6 18 / 0.8); }
+.quiet--gold { border-color: var(--gold); background: var(--gold); color: #1c1207; }
+.quiet--gold:hover { background: #e2c684; }

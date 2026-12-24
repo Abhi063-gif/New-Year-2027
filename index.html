@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy New Year 2027</title>
+  <meta name="description" content="Best Property Agent wishes you a very happy New Year. Watch the rockets go up, open your card, then make the whole wish your own and send it to someone." />
+  <meta name="theme-color" content="#080808" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Best Property Agent Australia" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:title" content="Happy New Year 2027" />
+  <meta property="og:description" content="Turn the sound on. There’s a New Year wish waiting for you." />
+  <meta property="og:image" content="%VITE_SITE_URL%/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fireworks and a golden 2027 above a street of lit homes at night" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="/img/icon-192.png" />
+  <script>
+    // Content is only hidden once we know scripts run; if the app fails to start, everything is shown plainly.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__booted) document.documentElement.classList.remove('js'); }, 6000);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Happy New Year 2027",
+    "inLanguage": "en-AU",
+    "publisher": { "@type": "Organization", "name": "Best Property Agent Australia", "url": "https://www.bestpropertyagent.com.au/", "slogan": "Property, done personally." }
+  }
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="world" aria-hidden="true"></canvas>
+  <div class="flat" data-flat aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="skip" href="#make">Skip to making your own</a>
+    <img class="top__logo" src="/img/logo-dark.png" width="370" height="200" alt="Best Property Agent" />
+    <div class="top__tools">
+      <button class="quiet" type="button" data-sound><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9Z" /><path data-on d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.8a9 9 0 0 1 0 12.4" /><path data-off d="M16 9l5.5 6M21.5 9L16 15" /></svg><span>Play music</span></button>
+      <button class="quiet quiet--gold" type="button" data-to-make>Send your own</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="open" id="open" data-screen="open" aria-labelledby="open-title">
+      <h1 id="open-title" tabindex="-1"><span class="open__line" data-line>Best Property Agent wishes you a very</span> <span class="open__big" data-headline>Happy New Year</span></h1>
+      <p class="open__sub">May your dreams find a place to call home.</p>
+      <div class="open__end">
+        <button class="button button--gold" type="button" data-to-card><span data-to-card-label>Open your card</span></button>
+        <p class="open__hint">Tap the sky to send up a rocket.</p>
+      </div>
+    </section>
+
+    <section class="cardpage" id="card" data-screen="card" aria-label="Your New Year card">
+      <div class="folio" data-folio>
+        <article class="paper">
+          <div class="paper__band" data-art="band"></div>
+          <div class="paper__page">
+            <p class="paper__dear" data-dear hidden></p>
+            <h2 data-title tabindex="-1">A New Year. A New Chapter.</h2>
+            <svg class="paper__roof" viewBox="0 0 220 26" aria-hidden="true"><path d="M2 24H82L106 4L136 24H218" /></svg>
+            <div class="paper__message" data-message></div>
+            <p class="paper__sign"><span data-sign>Happy New Year,</span> <b data-signature>from all of us at Best Property Agent</b></p>
+            <div class="paper__seal" data-seal></div>
+          </div>
+        </article>
+        <button class="cover" type="button" data-cover aria-label="Open the card">
+          <span class="cover__front">
+            <svg class="cover__frame" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path d="M18 542V62L160 20L382 50V542Z" /><path d="M27 533V69L160 30L373 58V533Z" /></svg>
+            <span class="cover__fire" data-cover-fire></span>
+            <span class="cover__words"><span class="cover__small" data-cover-for>For you</span><span class="cover__big">Here’s to New Beginnings!</span></span>
+          </span>
+          <span class="cover__back" data-art="tall"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="make" id="make" data-screen="make" aria-labelledby="make-title">
+      <div class="make__in">
+        <form class="make__form" id="wish-form" data-view="form" novalidate>
+          <div class="make__intro">
+            <h2 id="make-title" tabindex="-1">Now wish someone of your own.</h2>
+            <p>Add your names, pick a door and send the link. They’ll see the rockets go up just for them.</p>
+          </div>
+
+          <div class="pair">
+            <div class="field"><label for="receiver">Who’s it for?</label><input id="receiver" name="receiver" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" maxlength="40" placeholder="Priya" required aria-describedby="receiver-error" /><p class="field__error" id="receiver-error" data-error="receiver"></p></div>
+            <div class="field"><label for="sender">Who’s it from?</label><input id="sender" name="sender" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="40" placeholder="Arjun" required aria-describedby="sender-error" /><p class="field__error" id="sender-error" data-error="sender"></p></div>
+          </div>
+          <div class="pick" role="radiogroup" aria-labelledby="pick-door"><p id="pick-door">Front door</p><div class="swatches" data-pick="door"></div></div>
+          <div class="pick" role="radiogroup" aria-labelledby="pick-fire"><p id="pick-fire">Fireworks</p><div class="swatches" data-pick="fire"></div></div>
+
+          <div class="peek" aria-hidden="true">
+            <div class="peek__art" data-peek></div>
+            <p class="peek__line" data-peek-line></p>
+            <p class="peek__big" data-peek-big></p>
+          </div>
+
+          <details class="more" data-more>
+            <summary>Change the words, sky or music</summary>
+            <div class="more__in">
+              <div class="field"><label for="message">Your message</label><div class="chips" data-starters role="group" aria-label="Ideas to start from"></div><textarea id="message" name="message" rows="5" maxlength="400" aria-describedby="message-error"></textarea><p class="field__error" id="message-error" data-error="message"></p></div>
+              <div class="pair">
+                <div class="field"><label for="line">Opening line</label><input id="line" name="line" type="text" autocomplete="off" maxlength="70" aria-describedby="line-error" /><p class="field__error" id="line-error" data-error="line"></p></div>
+                <div class="field"><label for="headline">Big words</label><input id="headline" name="headline" type="text" autocomplete="off" maxlength="30" aria-describedby="headline-error" /><p class="field__error" id="headline-error" data-error="headline"></p></div>
+                <div class="field"><label for="title">Card heading</label><input id="title" name="title" type="text" autocomplete="off" maxlength="50" aria-describedby="title-error" /><p class="field__error" id="title-error" data-error="title"></p></div>
+                <div class="field"><label for="sign">Sign-off</label><input id="sign" name="sign" type="text" autocomplete="off" maxlength="30" aria-describedby="sign-error" /><p class="field__error" id="sign-error" data-error="sign"></p></div>
+              </div>
+              <div class="pick" role="radiogroup" aria-labelledby="pick-sky"><p id="pick-sky">Night sky</p><div class="chips" data-pick="sky"></div></div>
+              <div class="pick" role="radiogroup" aria-labelledby="pick-music"><p id="pick-music">Music</p><div class="chips" data-pick="music"></div></div>
+            </div>
+          </details>
+
+          <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" maxlength="254" placeholder="you@example.com" required aria-describedby="email-note email-error" /><p class="field__note" id="email-note">We’ll email you the link too. Your address is never shown in the wish.</p><p class="field__error" id="email-error" data-error="email"></p></div>
+          <label class="ask"><input type="checkbox" name="contact" /><span>I’m thinking of moving in 2027. Email me about it.</span></label>
+          <div class="form__trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <button class="button button--gold make__go" type="submit" data-submit><span data-submit-label>Get the link</span></button>
+          <details class="privacy">
+            <summary>How we use your details</summary>
+            <p>When you get your link, Best Property Agent records both names, your email address and your message in a private Google Sheet that only our team can see. We don’t sell your details. We only email you about property if you tick the box asking us to. To see or delete what we hold, email <a href="mailto:contact@bestpropertyagent.com.au">contact@bestpropertyagent.com.au</a>.</p>
+          </details>
+        </form>
+
+        <div class="result" data-view="result" hidden>
+          <h2 tabindex="-1" data-result-title>Your wish is ready</h2>
+          <p class="result__status" role="status" data-status></p>
+          <button class="text-button" type="button" data-retry hidden>Try saving again</button>
+          <div class="result__actions">
+            <a class="button button--gold" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener"><span>Share on WhatsApp</span></a>
+            <button class="button button--line" type="button" data-copy><span>Copy Greeting Link</span></button>
+            <button class="button button--line" type="button" data-download><span>Download Greeting Card</span></button>
+          </div>
+          <p class="result__feedback" role="status" data-feedback></p>
+          <div class="result__more"><button class="text-button" type="button" data-preview>See what they’ll see</button><button class="text-button" type="button" data-change>Change something</button><button class="text-button" type="button" data-again>Make another</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="last" data-screen="last" aria-label="Best Property Agent">
+      <p class="last__line">If 2027 is the year you move, our door’s open.</p>
+      <div class="last__links">
+        <a class="button button--line" href="https://www.bestpropertyagent.com.au/home/request-an-appraisal"><span>Request an appraisal</span></a>
+        <a class="button button--line" href="https://www.bestpropertyagent.com.au/#contact"><span>Contact us</span></a>
+      </div>
+      <footer class="footer">
+        <p><b>Best Property Agent Australia.</b> Property, done personally.</p>
+        <a href="https://www.bestpropertyagent.com.au/">bestpropertyagent.com.au</a>
+      </footer>
+    </section>
+  </main>
+
+  <button class="keep button button--gold" type="button" data-keep hidden><span>Back to your wish</span></button>
+</body>
+</html>
