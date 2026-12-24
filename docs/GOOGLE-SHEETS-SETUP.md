@@ -41,7 +41,8 @@ When someone keeps the original message, the sheet shows `(default message)`. **
 
 The address goes in one setting, `VITE_SHEETS_ENDPOINT`.
 
-- **Netlify, Vercel or similar:** add `VITE_SHEETS_ENDPOINT` as an environment variable with the web app URL, then redeploy.
+- **Netlify:** it is set in `netlify.toml`. Change it there and push to GitHub.
+- **Another host:** add `VITE_SHEETS_ENDPOINT` as an environment variable with the web app URL, then redeploy.
 - **Building it yourself:** put it in the `.env` file, then run `npm run build`.
 
 ```

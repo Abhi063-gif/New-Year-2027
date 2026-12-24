@@ -21,7 +21,7 @@ Open http://localhost:5227.
 ## Before you publish
 
 1. Follow [docs/GOOGLE-SHEETS-SETUP.md](docs/GOOGLE-SHEETS-SETUP.md) to connect the sheet and the emailed link.
-2. Copy `.env.example` to `.env` and set `VITE_SITE_URL` to the site's public address, with no slash at the end. If a host such as Netlify builds the site for you, add both `.env` values in its settings instead, because `.env` is not in the repository.
+2. Copy `.env.example` to `.env` and set `VITE_SITE_URL` to the site's public address, with no slash at the end. On Netlify, skip this: `netlify.toml` holds the sheet address and the site's own address is picked up automatically. On another host, add both `.env` values in its settings, because `.env` is not in the repository.
 3. Host the `dist` folder anywhere that serves files. `netlify.toml` is ready for Netlify. The site expects to sit at the top of its domain, for example `newyear.example.com.au`, not in a subfolder.
 
 ## How a wish travels

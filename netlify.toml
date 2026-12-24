@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The Google Apps Script web app that adds each wish to the sheet. Visitors' browsers use it, so it is public, not a secret.
+  VITE_SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxrwSfMacGyVte7UEc5QFWed6tdAmm_7l-LnHqJ7o5gVijGEtAgZq6E8kfCgKgfqlio/exec"
 
 [[headers]]
   for = "/*"
