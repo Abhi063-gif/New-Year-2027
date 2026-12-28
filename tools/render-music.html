@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Render the music</title>
+<!-- Turns the notes in music.js into the MP3 files the site plays. Run "npm run dev", open /tools/render-music.html,
+     press each button and put the downloads in public/audio. Only needed after changing music.js. -->
+<button data-style="party">party.mp3</button> <button data-style="box">box.mp3</button>
+<script type="module">
+  import { Mp3Encoder } from '@breezystack/lamejs';
+  import { Band, BARS } from './music.js';
+
+  const RATE = 44100, KBPS = 160, TAIL = 2.2; // the last notes ring out, so the repeat sounds like a breath and not a cut
+  const RMS = 0.085, PEAK = 0.55;             // iPhones ignore volume settings on a page, so the level has to be right in the file
+
+  window.render = async (style) => {
+    const ruler = new OfflineAudioContext(2, 1, RATE), probe = new Band(ruler, ruler.destination), starts = [0.05];
+    for (let i = 0; i < BARS; i++) starts.push(probe.bar(i, starts[i], style));
+    // Two bars at a time, laid over each other with their echoes: one long recording has too many notes and takes minutes.
+    const seconds = starts[BARS] + TAIL, n = Math.ceil(seconds * RATE), ch = [new Float32Array(n), new Float32Array(n)], LEAD = 0.05;
+    for (let i = 0; i < BARS; i += 2) {
+      const from = starts[i], to = starts[Math.min(i + 2, BARS)], ctx = new OfflineAudioContext(2, Math.ceil((to - from + LEAD + TAIL + 1) * RATE), RATE), band = new Band(ctx, ctx.destination);
+      let t = LEAD; for (let k = i; k < Math.min(i + 2, BARS); k++) t = band.bar(k, t, style);
+      const part = await ctx.startRendering(), at = Math.round((from - LEAD) * RATE);
+      ch.forEach((d, c) => { const src = part.getChannelData(c); for (let k = 0; k < src.length && at + k < n; k++) d[at + k] += src[k]; });
+    }
+    let sum = 0; for (const d of ch) for (const v of d) sum += v * v;
+    const gain = RMS / Math.sqrt(sum / (2 * n)), fade = RATE * 0.8; let peak = 0;
+    const soft = (v) => { const a = Math.abs(v); return a <= 0.4 ? v : Math.sign(v) * (0.4 + (PEAK - 0.4) * Math.tanh((a - 0.4) / (PEAK - 0.4))); }; // rounds off the drum peaks
+    const pcm = ch.map((d) => Int16Array.from(d, (v, i) => { const x = soft(v * gain) * Math.min(1, (n - i) / fade); peak = Math.max(peak, Math.abs(x)); return Math.round(x * 32767); }));
+    const mp3 = new Mp3Encoder(2, RATE, KBPS), out = [];
+    for (let i = 0; i < n; i += 1152) out.push(new Uint8Array(mp3.encodeBuffer(pcm[0].subarray(i, i + 1152), pcm[1].subarray(i, i + 1152))));
+    out.push(new Uint8Array(mp3.flush()));
+    return { blob: new Blob(out, { type: 'audio/mpeg' }), seconds, gain, peak };
+  };
+  document.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+    const { blob } = await window.render(b.dataset.style), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${b.dataset.style}.mp3`; a.click();
+  }));
+</script>

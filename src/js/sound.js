@@ -1,35 +1,51 @@
-import { Band } from './music.js';
-
-// The music is on by default. It is started as the page opens, and browsers that hold sound back until the visitor
-// taps, clicks or presses a key let it through at that moment.
-let ctx, master, tune, band, style = 'party', bar = 0, next = 0, timer = 0, muted = false, hiss; const watchers = [];
+// The music is an ordinary MP3 in an ordinary <audio> player, because that is what every phone and computer plays.
+// iPhones mute sound made live by a page (Web Audio) when the ring switch is on silent, but not a playing file.
+// Rockets, paper and chimes are still made live: they are extras, and a phone that can't play them loses nothing else.
+//
+// Music is on by default. Browsers that hold sound back until the visitor taps or presses a key let it through then.
+const FILES = { party: '/audio/party.mp3', box: '/audio/box.mp3' };
+let player, ctx, master, hiss, style = 'party', muted = false, music = false; const watchers = [];
 try { muted = localStorage.getItem('ny27-sound') === 'off'; } catch { /* private browsing */ }
-const level = () => (muted ? 0 : 0.8);
-export const isPlaying = () => ctx?.state === 'running' && !muted;
+export const isPlaying = () => !muted && (style === 'none' ? ctx?.state === 'running' : music);
+/** True once nothing is left for a tap to unlock. */
+export const isUnlocked = () => isPlaying() && (!ctx || ctx.state === 'running');
 const tell = () => watchers.forEach((f) => f({ playing: isPlaying(), muted }));
-
-function audio() {
-  if (!ctx) {
-    ctx = new AudioContext(); master = ctx.createGain(); master.gain.value = level(); master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
-    tune = ctx.createGain(); tune.gain.value = 0.92; tune.connect(master);
-    hiss = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    ctx.addEventListener('statechange', tell);
-    document.addEventListener('visibilitychange', () => (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {}));
-  }
-  if (ctx.state === 'suspended' && !document.hidden) ctx.resume().catch(() => {});
-  return ctx;
-}
 export const onSound = (f) => { watchers.push(f); tell(); };
 
-function play() {
-  clearInterval(timer); if (style === 'none') return;
-  band ??= new Band(ctx, tune); bar = 0; next = ctx.currentTime + 0.25; tune.gain.cancelScheduledValues(0); tune.gain.setTargetAtTime(0.92, ctx.currentTime, 0.1);
-  timer = setInterval(() => { if (ctx.state !== 'running') return; next = Math.max(next, ctx.currentTime + 0.02); while (next < ctx.currentTime + 1.3) next = band.bar(bar++, next, style); }, 250);
+function tune() {
+  if (!player) {
+    player = new Audio(); player.loop = true; player.preload = 'auto';
+    player.addEventListener('playing', () => { music = true; tell(); });
+    for (const e of ['pause', 'emptied', 'error']) player.addEventListener(e, () => { music = false; tell(); });
+    // What an iPhone shows on its lock screen while the music plays.
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Happy New Year 2027', artist: 'Best Property Agent' }); } catch { /* older browsers */ }
+  }
+  const file = FILES[style]; if (file && !player.src.endsWith(file)) player.src = file;
+  return player;
 }
+function effects() {
+  const Context = window.AudioContext || window.webkitAudioContext; if (!Context) return;
+  if (!ctx) {
+    try { navigator.audioSession.type = 'playback'; } catch { /* newer iPhones only: lets the effects past the silent switch too */ }
+    ctx = new Context(); master = ctx.createGain(); master.gain.value = muted ? 0 : 0.8; master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+    hiss = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    ctx.addEventListener('statechange', tell);
+  }
+  // iPhones also report "interrupted" after a call or a locked screen, so anything but "running" is worth waking.
+  if (ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => {});
+}
+/** Starts whatever should be heard. The player goes first: iPhones only allow it during the touch itself. */
+function wake() {
+  if (muted || document.hidden) return;
+  if (style !== 'none' && tune().paused) player.play().catch(() => {}); // refused before the first tap; the next one tries again
+  effects();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { player?.pause(); ctx?.suspend().catch(() => {}); } else if (player || ctx) wake(); });
+
 /** Starts the music unless the visitor has switched it off. Safe to call as often as you like. */
-export function startSound() { if (muted) return; const fresh = !ctx; audio(); if (fresh) play(); tell(); }
-export function setMusic(id) { if (id === style) return; style = id; if (!ctx) return; clearInterval(timer); tune.gain.cancelScheduledValues(0); tune.gain.setTargetAtTime(0, ctx.currentTime, 0.12); band = null; const old = tune; tune = ctx.createGain(); tune.gain.value = 0.92; tune.connect(master); setTimeout(() => old.disconnect(), 1500); play(); }
-export function setMuted(on) { muted = on; try { localStorage.setItem('ny27-sound', on ? 'off' : 'on'); } catch { /* fine */ } audio(); if (!timer) play(); master.gain.setTargetAtTime(level(), ctx.currentTime, 0.06); tell(); }
+export function startSound() { wake(); tell(); }
+export function setMusic(id) { if (id === style) return; style = id; if (id === 'none') player?.pause(); else if (player || ctx) wake(); tell(); }
+export function setMuted(on) { muted = on; try { localStorage.setItem('ny27-sound', on ? 'off' : 'on'); } catch { /* fine */ } if (on) player?.pause(); else wake(); if (ctx) master.gain.setTargetAtTime(on ? 0 : 0.8, ctx.currentTime, 0.06); tell(); }
 
 const ready = () => ctx && !muted && ctx.state === 'running';
 function noise(at, dur, gain, type, freq, to) {

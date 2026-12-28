@@ -6,7 +6,7 @@ import { art, coverFire, seal } from './js/art.js';
 import { DEFAULT_WISH, LOOKS } from './js/config.js';
 import { setupEditor } from './js/editor.js';
 import { setFire } from './js/scene/palette.js';
-import { burst, isPlaying, onSound, paper, setMusic, setMuted, startSound, whoosh } from './js/sound.js';
+import { burst, isPlaying, isUnlocked, onSound, paper, setMusic, setMuted, startSound, whoosh } from './js/sound.js';
 import { firstLine, looksLikeWish, readWish, signOff, signature } from './js/wish.js';
 
 window.__booted = true;
@@ -42,7 +42,7 @@ $('[data-to-card]').addEventListener('click', () => { toCard(); $('[data-title]'
 
 /* The music is on by default. Where the browser blocks sound at first, the visitor's first tap or key press lets it in */
 const sound = $('[data-sound]');
-for (const e of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(e, (ev) => { if (!isPlaying() && !ev.target.closest?.('[data-sound]')) startSound(); }, { capture: true });
+for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, (ev) => { if (!isUnlocked() && !ev.target.closest?.('[data-sound]')) startSound(); }, { capture: true });
 let was = null; // what the button said when it was pressed, in case the music starts by itself during the press
 sound.addEventListener('pointerdown', () => { was = isPlaying(); });
 sound.addEventListener('click', () => { setMuted(was ?? isPlaying()); was = null; });

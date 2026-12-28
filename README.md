@@ -38,14 +38,17 @@ Everything a visitor changes (names, words, front door, sky, fireworks, music) i
 | The "make your own" form, sharing and download | `src/js/editor.js` |
 | Card illustration | `src/js/art.js` |
 | Downloadable card | `src/js/card.js` |
-| Music and sound effects | `src/js/music.js`, `src/js/sound.js` |
+| Music files, and the notes they are made from | `public/audio/`, `tools/music.js` |
+| Playing the music, and the sound effects | `src/js/sound.js` |
 | Field rules | `src/js/validate.js` and `google-apps-script/Code.gs` (keep them the same) |
 | Street, rockets and fireworks | `src/js/scene/` |
 | Colours and type | `src/css/base.css` |
 
 ## Music
 
-The tune is "Auld Lang Syne" (traditional), played live by the browser, so there is no recording to license. It is on by default. Browsers block sound on a first visit until the visitor taps, clicks or presses a key, so there it starts on that first touch.
+The tune is "Auld Lang Syne" (traditional), made for this site from the notes in `tools/music.js`, so there is no recording to license. It plays as an MP3, which works on every phone and computer and is not muted by an iPhone's silent switch. To change it, edit the notes, run `npm run dev`, open http://localhost:5227/tools/render-music.html and put the two downloads in `public/audio`.
+
+Music is on by default. Browsers block sound on a first visit until the visitor taps, clicks or presses a key, so there it starts on that first touch.
 
 ## Try the form without Google
 

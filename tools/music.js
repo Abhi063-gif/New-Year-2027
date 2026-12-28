@@ -1,5 +1,5 @@
-// Background music, played live by the browser from the notes below, so there is no file to load or license.
-// The tune is "Auld Lang Syne" (traditional). Each bar is a list of [note, beats].
+// The music, written as notes. tools/render-music.html turns it into the MP3 files in public/audio.
+// The tune is "Auld Lang Syne" (traditional), so there is nothing to license. Each bar is a list of [note, beats].
 const VERSE = [
   [[65, 1.5], [65, 0.5], [65, 1], [69, 1]], [[67, 1.5], [65, 0.5], [67, 1], [69, 1]], [[65, 1.5], [65, 0.5], [69, 1], [72, 1]], [[74, 3], [74, 1]],
   [[72, 1.5], [69, 0.5], [69, 1], [65, 1]], [[67, 1.5], [65, 0.5], [67, 1], [69, 1]], [[65, 1.5], [62, 0.5], [62, 1], [60, 1]], [[65, 3], [74, 1]],
