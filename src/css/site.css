@@ -30,6 +30,7 @@ h1:focus, h2:focus { outline: none; }
 .open h1 { max-width: 100%; overflow-wrap: anywhere; text-shadow: 0 0.06em 0.5em rgb(6 5 15 / 0.75), 0 0 0.12em rgb(6 5 15 / 0.5); }
 .open__line, .open__big { display: block; text-wrap: balance; }
 .open__line { font: italic 500 clamp(1.45rem, min(3.1cqw, var(--vh) * 0.047), 2.7rem)/1.15 var(--letter); letter-spacing: 0; color: var(--gold-light); }
+@media (max-width: 600px) { .open__who, .open__wish { display: block; text-wrap: balance; } .open__who { font-size: clamp(1.75rem, 8.4cqw, 2.4rem); line-height: 1.1; } }
 .open__big { margin-top: 0.06em; font-size: clamp(2.5rem, min(11cqw, var(--vh) * 0.17), 9.5rem); line-height: 1; }
 .open__big.is-long { font-size: clamp(2.3rem, min(9cqw, var(--vh) * 0.12), 7rem); }
 .open__sub { margin-top: 0.7rem; text-wrap: balance; font: 500 clamp(1.25rem, min(2cqw, var(--vh) * 0.034), 1.75rem)/1.3 var(--letter); text-shadow: 0 0 1rem #06050f, 0 0 0.3rem #06050f; }

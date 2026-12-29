@@ -19,9 +19,14 @@ addEventListener('hashchange', () => { if (readWish(location.hash)) location.rel
 /* What the wish says and how it looks */
 let world, street, wish = received ?? { ...DEFAULT_WISH }, door;
 const text = (s, v) => { const el = $(s); if (el.textContent !== v) el.textContent = v; };
+// "Arjun" and "wishes Priya a very" are kept apart so phones can put them on two lines. Wider screens show one.
+function openingLine(line) {
+  const [, who, wish] = line.match(/^(.+?)\s+(wish(?:es)?\s.+)$/i) ?? [], span = (name, words) => Object.assign(document.createElement('span'), { className: name, textContent: words });
+  $('[data-line]').replaceChildren(...(who ? [span('open__who', who), ' ', span('open__wish', wish)] : [line]));
+}
 function show(next) {
   wish = { ...next }; root.dataset.sky = wish.sky;
-  text('[data-line]', firstLine(wish)); text('[data-headline]', wish.headline); $('[data-headline]').classList.toggle('is-long', wish.headline.length > 17);
+  openingLine(firstLine(wish)); text('[data-headline]', wish.headline); $('[data-headline]').classList.toggle('is-long', wish.headline.length > 17);
   $('[data-dear]').hidden = !wish.receiver; text('[data-dear]', `Dear ${wish.receiver},`); text('[data-title]', wish.title.replace(/(^| )(\p{L}) /gu, '$1$2\u00a0')); text('[data-sign]', signOff(wish)); text('[data-signature]', signature(wish)); text('[data-cover-for]', wish.receiver ? `For ${wish.receiver}` : 'For you');
   const message = $('[data-message]'); if (message.dataset.now !== wish.message) { message.dataset.now = wish.message; message.replaceChildren(...wish.message.split('\n').map((t) => Object.assign(document.createElement('p'), { textContent: t }))); message.classList.toggle('is-long', wish.message.length > 260); }
   if (door !== wish.door) { door = wish.door; const color = LOOKS.door.find((d) => d.id === door).color; for (const el of document.querySelectorAll('[data-art]')) el.innerHTML = art(el.dataset.art, { door: color }); if (!use3D) $('[data-flat]').innerHTML = art('tall', { door: color }); }
