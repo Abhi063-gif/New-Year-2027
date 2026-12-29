@@ -36,14 +36,19 @@ function show(next) {
 $('[data-cover-fire]').innerHTML = coverFire(); show(wish); setMusic(wish.music);
 if (received) { document.title = `${received.receiver || 'You'}, Happy New Year 2027`; text('[data-to-card-label]', 'Open your card'); }
 
-/* The card opens by itself when it comes into view, and by hand after that */
+/* The cover stays closed for three seconds once the page has come to rest on it, then opens by itself. A tap opens it sooner.
+   After that nothing moves the page or closes the card: it stays until the visitor scrolls on. */
+const COVER_MS = 3000;
 const folio = $('[data-folio]'), cover = $('[data-cover]'), cardPage = $('#card');
 const openCard = (on = true) => { if (folio.classList.contains('is-open') === on) return; folio.classList.toggle('is-open', on); cover.setAttribute('aria-label', on ? 'Close the card' : 'Open the card'); paper(); if (on && street && !reducedMotion) { street.rocket(0.1, 0.24, { delay: 0.5 }); street.rocket(0.9, 0.2, { delay: 0.9 }); } };
 cover.addEventListener('click', () => { auto = false; openCard(!folio.classList.contains('is-open')); });
-let auto = true, soon;
-new IntersectionObserver(([e]) => { clearTimeout(soon); if (e.isIntersecting && auto) soon = setTimeout(() => openCard(), reducedMotion ? 0 : 650); }, { threshold: 0.35 }).observe(folio);
+let auto = true, soon, inView = false;
+const countdown = () => { clearTimeout(soon); if (inView && auto && !folio.classList.contains('is-open')) soon = setTimeout(() => openCard(), COVER_MS); };
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; countdown(); }, { threshold: 0.25 }).observe(folio); // a quarter: a phone held sideways never fits much more
+addEventListener('scroll', countdown, { passive: true });
 const toCard = () => cardPage.scrollIntoView({ behavior, block: 'start' });
-$('[data-to-card]').addEventListener('click', () => { toCard(); $('[data-title]').focus({ preventScroll: true }); });
+// Only a key press moves the focus: some phones scroll to whatever is focused, which would push the card up.
+$('[data-to-card]').addEventListener('click', (e) => { toCard(); if (e.detail === 0) $('[data-title]').focus({ preventScroll: true }); });
 
 /* The music is on by default. Where the browser blocks sound at first, the visitor's first tap or key press lets it in */
 const sound = $('[data-sound]');
