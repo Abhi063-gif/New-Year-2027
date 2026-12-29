@@ -17,6 +17,8 @@
 .quiet:not(.is-on) [data-on], .quiet.is-on [data-off] { display: none; }
 .in-make .quiet--gold { display: none; }
 .in-make .quiet { width: 2.75rem; padding: 0; justify-content: center; background: rgb(33 4 16 / 0.85); } .in-make .quiet svg { margin: 0; } .in-make .quiet span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Phones too narrow for the logo and both labels: the music button keeps its icon, and its words stay for screen readers. */
+@media (max-width: 389px) { .top .quiet[data-sound] { width: 2.75rem; padding: 0; justify-content: center; } .quiet[data-sound] svg { margin: 0; } .quiet[data-sound] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .quiet.is-calling { animation: calling 2.4s ease-in-out infinite; }
 @keyframes calling { 50% { border-color: var(--gold); box-shadow: 0 0 1.4rem rgb(214 182 110 / 0.55); } }
 
