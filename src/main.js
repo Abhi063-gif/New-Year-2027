@@ -2,7 +2,7 @@ import './css/base.css';
 import './css/site.css';
 import gsap from 'gsap';
 import { reducedMotion, use3D } from './js/quality.js';
-import { art, coverFire, phoneSeal } from './js/art.js';
+import { art, coverFire } from './js/art.js';
 import { DEFAULT_WISH, LOOKS } from './js/config.js';
 import { setupEditor } from './js/editor.js';
 import { setFire } from './js/scene/palette.js';
@@ -33,7 +33,7 @@ function show(next) {
   setFire(wish.fire); street?.look(wish);
   if (reducedMotion && street) { street.still(); world.draw(); }
 }
-$('[data-seal]').innerHTML = phoneSeal; $('[data-cover-fire]').innerHTML = coverFire(); show(wish); setMusic(wish.music);
+$('[data-cover-fire]').innerHTML = coverFire(); show(wish); setMusic(wish.music);
 if (received) { document.title = `${received.receiver || 'You'}, Happy New Year 2027`; text('[data-to-card-label]', 'Open your card'); }
 
 /* The card opens by itself when it comes into view, and by hand after that */
