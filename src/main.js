@@ -2,12 +2,12 @@ import './css/base.css';
 import './css/site.css';
 import gsap from 'gsap';
 import { reducedMotion, use3D } from './js/quality.js';
-import { art, coverFire, seal } from './js/art.js';
+import { art, coverFire, phoneSeal } from './js/art.js';
 import { DEFAULT_WISH, LOOKS } from './js/config.js';
 import { setupEditor } from './js/editor.js';
 import { setFire } from './js/scene/palette.js';
 import { burst, isPlaying, isUnlocked, onSound, paper, setMusic, setMuted, startSound, whoosh } from './js/sound.js';
-import { firstLine, looksLikeWish, readWish, signOff, signature } from './js/wish.js';
+import { firstLine, looksLikeWish, readWish, signOff } from './js/wish.js';
 
 window.__booted = true;
 const root = document.documentElement, $ = (s) => document.querySelector(s), behavior = reducedMotion ? 'instant' : 'smooth';
@@ -27,13 +27,13 @@ function openingLine(line) {
 function show(next) {
   wish = { ...next }; root.dataset.sky = wish.sky;
   openingLine(firstLine(wish)); text('[data-headline]', wish.headline); $('[data-headline]').classList.toggle('is-long', wish.headline.length > 17);
-  $('[data-dear]').hidden = !wish.receiver; text('[data-dear]', `Dear ${wish.receiver},`); text('[data-title]', wish.title.replace(/(^| )(\p{L}) /gu, '$1$2\u00a0')); text('[data-sign]', signOff(wish)); text('[data-signature]', signature(wish)); text('[data-cover-for]', wish.receiver ? `For ${wish.receiver}` : 'For you');
+  $('[data-dear]').hidden = !wish.receiver; text('[data-dear]', `Dear ${wish.receiver},`); text('[data-title]', wish.title.replace(/(^| )(\p{L}) /gu, '$1$2\u00a0')); text('[data-sign]', signOff(wish)); text('[data-from]', wish.sender ? '' : 'from all of us at'); text('[data-signature]', wish.sender || 'Best Property Agent'); text('[data-cover-for]', wish.receiver ? `For ${wish.receiver}` : 'For you');
   const message = $('[data-message]'); if (message.dataset.now !== wish.message) { message.dataset.now = wish.message; message.replaceChildren(...wish.message.split('\n').map((t) => Object.assign(document.createElement('p'), { textContent: t }))); message.classList.toggle('is-long', wish.message.length > 260); }
   if (door !== wish.door) { door = wish.door; const color = LOOKS.door.find((d) => d.id === door).color; for (const el of document.querySelectorAll('[data-art]')) el.innerHTML = art(el.dataset.art, { door: color }); if (!use3D) $('[data-flat]').innerHTML = art('tall', { door: color }); }
   setFire(wish.fire); street?.look(wish);
   if (reducedMotion && street) { street.still(); world.draw(); }
 }
-$('[data-seal]').innerHTML = seal; $('[data-cover-fire]').innerHTML = coverFire(); show(wish); setMusic(wish.music);
+$('[data-seal]').innerHTML = phoneSeal; $('[data-cover-fire]').innerHTML = coverFire(); show(wish); setMusic(wish.music);
 if (received) { document.title = `${received.receiver || 'You'}, Happy New Year 2027`; text('[data-to-card-label]', 'Open your card'); }
 
 /* The card opens by itself when it comes into view, and by hand after that */
