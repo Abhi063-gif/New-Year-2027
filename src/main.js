@@ -19,7 +19,7 @@ addEventListener('hashchange', () => { if (readWish(location.hash)) location.rel
 /* What the wish says and how it looks */
 let world, street, wish = received ?? { ...DEFAULT_WISH }, door;
 const text = (s, v) => { const el = $(s); if (el.textContent !== v) el.textContent = v; };
-// "Arjun" and "wishes Priya a very" are kept apart so phones can put them on two lines. Wider screens show one.
+// "Alex" and "wishes Steve a very" are kept apart so phones can put them on two lines. Wider screens show one.
 function openingLine(line) {
   const [, who, wish] = line.match(/^(.+?)\s+(wish(?:es)?\s.+)$/i) ?? [], span = (name, words) => Object.assign(document.createElement('span'), { className: name, textContent: words });
   $('[data-line]').replaceChildren(...(who ? [span('open__who', who), ' ', span('open__wish', wish)] : [line]));
